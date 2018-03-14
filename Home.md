@@ -182,6 +182,7 @@ public int compareTo(IPerson compare) {
 
 
 Disable comparable by adding an attribute.
+
 <code>XML Source</code>
 <pre>
 &lt;Bean name="Person" comparable="false">
@@ -192,6 +193,7 @@ Disable comparable by adding an attribute.
 <h4>An Immutable Bean</h4>
 The bean can be made immutable by adding the attribute <code>immutable="true"</code>. All fields are final and only set from constructors.
 Setters are generated and return a copy of the object with the setter field modified. Just add the immutable attribute to make a bean immutable!
+
 <code>XML Source</code>
 <pre>
 &lt;Bean name="Person" comparable="false">
@@ -291,6 +293,7 @@ In addition to basic constants, there is support for fields in enums. This can b
 When implementing interfaces, stub methods will not be generated. This means that it is only worth implementing interfaces with existing enum methods (e.g. name) or no methods.
 
 Enums can extend interfaces, existing or generated.
+
 <code>XML Source</code>
 <pre>
 &lt;Enum name="HttpStatusCode">
@@ -351,6 +354,7 @@ Interfaces are automatically generated for beans and other types, however it wil
 independently. Most definitions can implement an interface using the Extends element.
 
 You can even use basic generics in definitions!
+
 <code>XML Source</code>
 <pre>
 &lt;Inteface name="ICache{K, V}">
@@ -385,6 +389,7 @@ An alias provides a simplified way of referencing classes in the definitions. Us
 however an alias enables you to map it to a more friendly (shorter!) name.
 
 We can avoiding the need for fully qualified names in definitions:
+
 <code>XML Source</code>
 <pre>
 &lt;Bean name="Time">
@@ -393,6 +398,7 @@ We can avoiding the need for fully qualified names in definitions:
 &lt;/Bean></pre>
 
 By adding an alias, we can shorten all references to TimeUnit:
+
 <code>XML Source</code>
 <pre>
 &lt;Alias name="TimeUnit" type="java.util.concurrent.TimeUnit" />
@@ -425,6 +431,7 @@ The following validations are currently available:
 
 
 Some basic validator examples:
+
 <code>XML Source</code>
 <pre>
 &lt;Validator name="id" type="int" min="1" />
@@ -542,6 +549,7 @@ When sending and receiving requests for data, whether by HTTP or binary, the req
 such as JSON or XML for low volume communication, but often needs to be in a binary format for optimal performance.
 
 Currently, three serialization formats are supported:
+
 <code>XML Source</code>
 <pre>
 &lt;JsonSerializer type="LoginUser" />
