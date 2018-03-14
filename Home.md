@@ -1,5 +1,4 @@
-## Quick Start</h3>
-Welcome to the quick start guide. There are three steps to generating code:
+Welcome to my Java code generator project. There are three steps to generating code:
 
 * Writing the setup file
 * Writing the source files
