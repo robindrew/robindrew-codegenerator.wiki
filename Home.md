@@ -284,7 +284,7 @@ public enum HttpMethod {
    /** The PATCH constant. */
    PATCH;
 }
-</pre>
+```
 
 <h4>Constant Fields</h4>
 In addition to basic constants, there is support for fields in enums. This can be helpful, especially when implementing interfaces.
