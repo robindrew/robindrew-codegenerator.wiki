@@ -14,15 +14,15 @@ The first step is to write a setup file. You only write one per code generator. 
 
 
 <pre>
-&lt;Setup>
+<Setup>
 
-&lt;Source name="user.xml" type="RESOURCE" />
-&lt;Source name="data.xml" type="RESOURCE" />
+<Source name="user.xml" type="RESOURCE" />
+<Source name="data.xml" type="RESOURCE" />
 
-&lt;Target name="USER" directory="target/test/java/user" />
-&lt;Target name="DATA" directory="target/test/java/data" />
+<Target name="USER" directory="target/test/java/user" />
+<Target name="DATA" directory="target/test/java/data" />
 
-&lt;/Setup></pre>
+</Setup></pre>
 
 The source files contain the generated code definitions. They are read as FILE or RESOURCE in the usual way.
 The target directories are possible destinations for generated code. Each source file specifies the target to use (by its name).
@@ -38,11 +38,11 @@ The root element in each xml file is called <code>Model</code>, and has the foll
 
 
 <pre>
-&lt;Model id="2000" package="com.generated.data" target="DATA">
+<Model id="2000" package="com.generated.data" target="DATA">
 
 ... beans, enums, interfaces, etc ...
 
-&lt;/Model>
+</Model>
 </pre>
 
 <h4>Running the Code Generator</h4>
@@ -83,10 +83,10 @@ The bean is a simple object with fields, contructors, getters and setters.
 
 <code>XML Source</code>
 <pre>
-&lt;Bean name="Person">
-&lt;Field name="name" type="String" />
-&lt;Field name="dateOfBirth" type="Date" />
-&lt;/Bean>
+<Bean name="Person">
+<Field name="name" type="String" />
+<Field name="dateOfBirth" type="Date" />
+</Bean>
 </pre>
 
 <code>Generated Code</code>
@@ -184,9 +184,9 @@ public int compareTo(IPerson compare) {
 Disable comparable by adding an attribute.
 <code>XML Source</code>
 <pre>
-&lt;Bean name="Person" comparable="false">
+<Bean name="Person" comparable="false">
    ...
-&lt;/Bean></pre>
+</Bean></pre>
 
 
 <h4>An Immutable Bean</h4>
@@ -194,10 +194,10 @@ The bean can be made immutable by adding the attribute <code>immutable="true"</c
 Setters are generated and return a copy of the object with the setter field modified. Just add the immutable attribute to make a bean immutable!
 <code>XML Source</code>
 <pre>
-&lt;Bean name="Person" comparable="false">
-   &lt;Field name="name" type="String" />
-   &lt;Field name="dateOfBirth" type="Date" />
-&lt;/Bean></pre>
+<Bean name="Person" comparable="false">
+   <Field name="name" type="String" />
+   <Field name="dateOfBirth" type="Date" />
+</Bean></pre>
 
 <code>Generated Code</code>
 <pre>
@@ -231,15 +231,15 @@ The bean can implement any number of interfaces. The generator does its best to 
 that are not already part of the bean. Add the extends element to extend a class or implement an interface.
 
 <pre>
-&lt;Bean name="Person">
-   &lt;Extends type="INamedPerson" />
-   &lt;Field name="name" type="String" />
-   &lt;Field name="dateOfBirth" type="Date" />
-&lt;/Bean>
+<Bean name="Person">
+   <Extends type="INamedPerson" />
+   <Field name="name" type="String" />
+   <Field name="dateOfBirth" type="Date" />
+</Bean>
 
-&lt;Interface name="INamedPerson">
-   &lt;Method name="getName" returnType="String" />
-&lt;/Interface></pre>
+<Interface name="INamedPerson">
+   <Method name="getName" returnType="String" />
+</Interface></pre>
 
 
 <h3 id="enums" class="page-header link-offset">Enums</h3>
@@ -250,17 +250,17 @@ The following is a simple example of an enum representing the various HTTP metho
 
 <code>XML Source</code>
 <pre>
-&lt;Enum name="HttpMethod">
-   &lt;Constant name="GET" />
-   &lt;Constant name="POST" />
-   &lt;Constant name="OPTIONS" />
-   &lt;Constant name="HEAD" />
-   &lt;Constant name="PUT" />
-   &lt;Constant name="DELETE" />
-   &lt;Constant name="TRACE" />
-   &lt;Constant name="CONNECT" />
-   &lt;Constant name="PATCH" />
-&lt;/Enum></pre>
+<Enum name="HttpMethod">
+   <Constant name="GET" />
+   <Constant name="POST" />
+   <Constant name="OPTIONS" />
+   <Constant name="HEAD" />
+   <Constant name="PUT" />
+   <Constant name="DELETE" />
+   <Constant name="TRACE" />
+   <Constant name="CONNECT" />
+   <Constant name="PATCH" />
+</Enum></pre>
 
 <code>Generated Code</code>
 <pre>
@@ -293,22 +293,22 @@ When implementing interfaces, stub methods will not be generated. This means tha
 Enums can extend interfaces, existing or generated.
 <code>XML Source</code>
 <pre>
-&lt;Enum name="HttpStatusCode">
-   &lt;Extends type="IHttpStatusCode" />
-   &lt;Constant name="OK">
-      &lt;Field name="code" type="int" value="200" />
-   &lt;/Constant>
-   &lt;Constant name="NOT_FOUND">
-      &lt;Field name="code" type="int" value="404" />
-   &lt;/Constant>
-   &lt;Constant name="INTERNAL_SERVER_ERROR">
-      &lt;Field name="code" type="int" value="500" />
-   &lt;/Constant>
-&lt;/Enum>
+<Enum name="HttpStatusCode">
+   <Extends type="IHttpStatusCode" />
+   <Constant name="OK">
+      <Field name="code" type="int" value="200" />
+   </Constant>
+   <Constant name="NOT_FOUND">
+      <Field name="code" type="int" value="404" />
+   </Constant>
+   <Constant name="INTERNAL_SERVER_ERROR">
+      <Field name="code" type="int" value="500" />
+   </Constant>
+</Enum>
 
-&lt;Interface name="IHttpStatusCode">
-   &lt;Method name="getName" returnType="int" />
-&lt;/Interface></pre>
+<Interface name="IHttpStatusCode">
+   <Method name="getName" returnType="int" />
+</Interface></pre>
 
 <code>Generated Code</code>
 <pre>
@@ -353,22 +353,22 @@ independently. Most definitions can implement an interface using the Extends ele
 You can even use basic generics in definitions!
 <code>XML Source</code>
 <pre>
-&lt;Inteface name="ICache{K, V}">
-   &lt;Method name="size" returnType="int" />
-   &lt;Method name="isEmpty" returnType="boolean" />
-   &lt;Method name="put" returnType="int">
-      &lt;Parameter name="key" type="K" />
-      &lt;Parameter name="value" type="V" />
-   &lt;/Method>
-   &lt;Method name="get" returnType="V">
-      &lt;Parameter name="key" type="K" />
-   &lt;/Method>
-&lt;/Interface>
+<Inteface name="ICache{K, V}">
+   <Method name="size" returnType="int" />
+   <Method name="isEmpty" returnType="boolean" />
+   <Method name="put" returnType="int">
+      <Parameter name="key" type="K" />
+      <Parameter name="value" type="V" />
+   </Method>
+   <Method name="get" returnType="V">
+      <Parameter name="key" type="K" />
+   </Method>
+</Interface>
 </pre>
 
 <code>Generated Code</code>
 <pre>
-public interface ICache&lt;K, V> {
+public interface ICache<K, V> {
    int size();
    boolean isEmpty();
    boolean put(K key, V value);
@@ -376,7 +376,7 @@ public interface ICache&lt;K, V> {
 }</pre>
 
 <h4 id="generics">Generics</h4>
-In the example above I have introduced generics. They are supported in the API using the curly braces {} in place of the usual angle brackets &lt;&gt;
+In the example above I have introduced generics. They are supported in the API using the curly braces {} in place of the usual angle brackets <&gt;
 as these are prohibited in XML. Basic usage of generics has been tested for most types, however you may have issues with more complicated usage.
 
 <h3 id="aliases" class="page-header link-offset">Aliases</h3>
@@ -386,20 +386,20 @@ however an alias enables you to map it to a more friendly (shorter!) name.
 We can avoiding the need for fully qualified names in definitions:
 <code>XML Source</code>
 <pre>
-&lt;Bean name="Time">
-   &lt;Field name="unit" type="java.util.concurrent.TimeUnit" />
-   &lt;Field name="value" type="long" />
-&lt;/Bean></pre>
+<Bean name="Time">
+   <Field name="unit" type="java.util.concurrent.TimeUnit" />
+   <Field name="value" type="long" />
+</Bean></pre>
 
 By adding an alias, we can shorten all references to TimeUnit:
 <code>XML Source</code>
 <pre>
-&lt;Alias name="TimeUnit" type="java.util.concurrent.TimeUnit" />
+<Alias name="TimeUnit" type="java.util.concurrent.TimeUnit" />
 
-&lt;Bean name="Time">
-   &lt;Field name="unit" type="TimeUnit" />
-   &lt;Field name="value" type="long" />
-&lt;/Bean></pre>
+<Bean name="Time">
+   <Field name="unit" type="TimeUnit" />
+   <Field name="value" type="long" />
+</Bean></pre>
 
 
 <h4 id="naming">Naming Types</h4>
@@ -426,10 +426,10 @@ The following validations are currently available:
 Some basic validator examples:
 <code>XML Source</code>
 <pre>
-&lt;Validator name="id" type="int" min="1" />
-&lt;Validator name="name" type="String" min="6" max="255/>
-&lt;Validator name="description" type="String" pattern="[a-zA-Z]+" />
-&lt;Validator name="age" type="short" min="0" max="120" />
+<Validator name="id" type="int" min="1" />
+<Validator name="name" type="String" min="6" max="255/>
+<Validator name="description" type="String" pattern="[a-zA-Z]+" />
+<Validator name="age" type="short" min="0" max="120" />
 </pre>
 
 
@@ -442,10 +442,10 @@ The swap flag swaps the natural ordering for each field.
 
 <code>XML Source</code>
 <pre>
-&lt;Comparator name="PersonComparator" type="Person">
-   &lt;Field name="dateOfBirth" />
-   &lt;Field name="name" />
-&lt;/Comparator></pre>
+<Comparator name="PersonComparator" type="Person">
+   <Field name="dateOfBirth" />
+   <Field name="name" />
+</Comparator></pre>
 
 <code>Generated Code</code>
 <pre>
@@ -480,10 +480,10 @@ Occasionally it is necessary to create one class from the state of another. An a
 
 <code>XML Source</code>
 <pre>
-&lt;Adaptor name="PersonAdaptor" from="Person" to="FacebookUser">
-   &lt;Field from="name" />
-   &lt;Field from="email" />
-&lt;/Adaptor></pre>
+<Adaptor name="PersonAdaptor" from="Person" to="FacebookUser">
+   <Field from="name" />
+   <Field from="email" />
+</Adaptor></pre>
 
 <code>Generated Code</code>
 <pre>
@@ -504,7 +504,7 @@ Most services will have a requirement to handle requests for data, or make reque
 An executable bean effectively represents a <i>method call</i>.
 
 * The bean fields represent the parameters to the method call, and are typically basic types.
-* The bean implements the IExecutableBean&lt;R> interface, with R representing the return type of the method call.
+* The bean implements the IExecutableBean<R> interface, with R representing the return type of the method call.
 This type can be any object, ideally another bean.
 
 
@@ -513,10 +513,10 @@ This type can be any object, ideally another bean.
 // We add the returnType attribute
 // which denotes the return type of the executable method call
 
-&lt;Bean name="LoginUser" returnType="String">
-   &lt;Field name="email" validator="email" />
-   &lt;Field name="password" validator="password" />
-&lt;/Bean></pre>
+<Bean name="LoginUser" returnType="String">
+   <Field name="email" validator="email" />
+   <Field name="password" validator="password" />
+</Bean></pre>
 
 The resulting bean is just like any other, however it implements <code>IExecutableBean</code> which extends <code>IBean</code>.
 <code>Generated Code</code>
@@ -529,7 +529,7 @@ public class LoginUser implements ILoginUser {
    private String password = null;
 }
 
-public interface ILoginUser extends IExecutableBean&lt;Long>, Comparable&lt;ILoginUser> {
+public interface ILoginUser extends IExecutableBean<Long>, Comparable<ILoginUser> {
 
    int SERIALIZATION_ID = 1101;
 
@@ -543,15 +543,15 @@ such as JSON or XML for low volume communication, but often needs to be in a bin
 Currently, three serialization formats are supported:
 <code>XML Source</code>
 <pre>
-&lt;JsonSerializer type="LoginUser" />
-&lt;XmlSerializer type="LoginUser" />
-&lt;DataSerializer type="LoginUser" /></pre>
+<JsonSerializer type="LoginUser" />
+<XmlSerializer type="LoginUser" />
+<DataSerializer type="LoginUser" /></pre>
 
 The resulting serialization code includes read and write methods.
 
 <code>Generated Code</code>
 <pre>
-public class LoginUserDataSerializer extends ObjectSerializer&lt;ILoginUser> {
+public class LoginUserDataSerializer extends ObjectSerializer<ILoginUser> {
 
    @Override
    public ILoginUser readValue(IDataReader reader) throws IOException {
@@ -610,18 +610,18 @@ A data store is defined by its row and key beans
 
 <code>XML Source</code>
 <pre>
-&lt;Bean name="UserRow">
-   &lt;Field name="id" type="int" />
-   &lt;Field name="email" type="String" />
-   &lt;Field name="password" type="String" />
-&lt;/Bean>
+<Bean name="UserRow">
+   <Field name="id" type="int" />
+   <Field name="email" type="String" />
+   <Field name="password" type="String" />
+</Bean>
 
-&lt;Bean name="UserKey">
-   &lt;Constructor type="IUserRow" />
-   &lt;Field name="id" type="int" />
-&lt;/Bean>
+<Bean name="UserKey">
+   <Constructor type="IUserRow" />
+   <Field name="id" type="int" />
+</Bean>
 
-&lt;DataStore name="UserTable" element="UserRow" key="UserKey" /></pre>
+<DataStore name="UserTable" element="UserRow" key="UserKey" /></pre>
 
 By default all the different data store variants are generated... To selectively disable generation, the following attributes are available.
 
@@ -641,18 +641,18 @@ a read only version of the store, which extends it.
 
 The view is read only
 <pre>
-public interface IDataView&lt;R> {
+public interface IDataView<R> {
    Lock getReadLock();
    boolean exists();
    int size();
    boolean isEmpty();
    boolean contains(R row);
-   List&lt;R> getAll();
+   List<R> getAll();
 }</pre>
 
 The store extends the view and is both read and write
 <pre>
-public interface IDataStore&lt;R> extends IDataView&lt;R> {
+public interface IDataStore<R> extends IDataView<R> {
    Lock getWriteLock();
    void create();
    void destroy();
@@ -660,9 +660,9 @@ public interface IDataStore&lt;R> extends IDataView&lt;R> {
    void remove(R row);
    void add(R row);
    void set(R row);
-   void addAll(Collection&lt; extends R> elements);
-   void setAll(Collection&lt; extends R> elements);
-   void removeAll(Collection&lt; extends R> elements);
+   void addAll(Collection< extends R> elements);
+   void setAll(Collection< extends R> elements);
+   void removeAll(Collection< extends R> elements);
 }</pre>
 
 Notice that the data store looks very similar to a collection. The interfaces both expose access to a read and write lock,
@@ -677,12 +677,12 @@ The map store delegates to an implementation of the Map interface.
 <pre>
 public class MapUserTable implements IUserTable {
 
-   private final Map&lt;IUserId, IUser> map;
+   private final Map<IUserId, IUser> map;
    private final ReadWriteLock reentrantLock;
    private final AtomicInteger autoIncrement;
-   private final Set&lt;String> emailSet = new HashSet&lt;String>();
+   private final Set<String> emailSet = new HashSet<String>();
 
-   public MapUserTable(Map&lt;IUserId, IUser> map) {
+   public MapUserTable(Map<IUserId, IUser> map) {
       if (map == null) {
          throw new NullPointerException("map");
       }
