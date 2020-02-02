@@ -12,16 +12,17 @@ The first step is to write a setup file. You only write one per code generator. 
 * Specify the target directories for the generated code
 
 
-<pre>
-&lt;Setup>
+```xml
+<Setup>
 
-&lt;Source name="user.xml" type="RESOURCE" />
-&lt;Source name="data.xml" type="RESOURCE" />
+  <Source name="user.xml" type="RESOURCE" />
+  <Source name="data.xml" type="RESOURCE" />
 
-&lt;Target name="USER" directory="target/test/java/user" />
-&lt;Target name="DATA" directory="target/test/java/data" />
+  <Target name="USER" directory="target/test/java/user" />
+  <Target name="DATA" directory="target/test/java/data" />
 
-&lt;/Setup></pre>
+</Setup>
+```
 
 The source files contain the generated code definitions. They are read as FILE or RESOURCE in the usual way.
 The target directories are possible destinations for generated code. Each source file specifies the target to use (by its name).
@@ -36,13 +37,13 @@ The root element in each xml file is called <code>Model</code>, and has the foll
 * The <code>target</code> attribute must reference a target named in the setup file, and specifies the directory to write code to
 
 
-<pre>
-&lt;Model id="2000" package="com.generated.data" target="DATA">
+```xml
+<Model id="2000" package="com.generated.data" target="DATA">
 
 ... beans, enums, interfaces, etc ...
 
-&lt;/Model>
-</pre>
+</Model>
+```
 
 <h4>Running the Code Generator</h4>
 Running the code generator is a short piece of code. It requires just two arguments, the setup file and an <code>ExecutorService</code>.
@@ -82,12 +83,12 @@ There are a few important notes regarding the usage of this API:
 The bean is a simple object with fields, contructors, getters and setters.
 
 <code>XML Source</code>
-<pre>
-&lt;Bean name="Person">
-&lt;Field name="name" type="String" />
-&lt;Field name="dateOfBirth" type="Date" />
-&lt;/Bean>
-</pre>
+```xml
+<Bean name="Person">
+  <Field name="name" type="String" />
+  <Field name="dateOfBirth" type="Date" />
+</Bean>
+```
 
 <code>Generated Code</code>
 ```java
