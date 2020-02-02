@@ -651,7 +651,7 @@ a read only version of the store, which extends it.
 
 The view is read only
 ```java
-public interface IDataView&lt;R> {
+public interface IDataView<R> {
    Lock getReadLock();
    boolean exists();
    int size();
@@ -663,7 +663,7 @@ public interface IDataView&lt;R> {
 
 The store extends the view and is both read and write
 ```java
-public interface IDataStore&lt;R> extends IDataView&lt;R> {
+public interface IDataStore<R> extends IDataView<R> {
    Lock getWriteLock();
    void create();
    void destroy();
@@ -671,10 +671,11 @@ public interface IDataStore&lt;R> extends IDataView&lt;R> {
    void remove(R row);
    void add(R row);
    void set(R row);
-   void addAll(Collection&lt; extends R> elements);
-   void setAll(Collection&lt; extends R> elements);
-   void removeAll(Collection&lt; extends R> elements);
-}```
+   void addAll(Collection<? extends R> elements);
+   void setAll(Collection<? extends R> elements);
+   void removeAll(Collection<? extends R> elements);
+}
+```
 
 Notice that the data store looks very similar to a collection. The interfaces both expose access to a read and write lock,
 used for locking in concurrent versions of the data store.
@@ -688,12 +689,12 @@ The map store delegates to an implementation of the Map interface.
 ```java
 public class MapUserTable implements IUserTable {
 
-   private final Map&lt;IUserId, IUser> map;
+   private final Map<IUserId, IUser> map;
    private final ReadWriteLock reentrantLock;
    private final AtomicInteger autoIncrement;
-   private final Set&lt;String> emailSet = new HashSet&lt;String>();
+   private final Set<String> emailSet = new HashSet<String>();
 
-   public MapUserTable(Map&lt;IUserId, IUser> map) {
+   public MapUserTable(Map<IUserId, IUser> map) {
       if (map == null) {
          throw new NullPointerException("map");
       }
