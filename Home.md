@@ -372,7 +372,7 @@ You can even use basic generics in definitions!
 
 <code>Generated Code</code>
 ```java
-public interface ICache&lt;K, V> {
+public interface ICache<K, V> {
    int size();
    boolean isEmpty();
    boolean put(K key, V value);
@@ -537,7 +537,7 @@ public class LoginUser implements ILoginUser {
    private String password = null;
 }
 
-public interface ILoginUser extends IExecutableBean&lt;Long>, Comparable&lt;ILoginUser> {
+public interface ILoginUser extends IExecutableBean<Long>, Comparable<ILoginUser> {
 
    int SERIALIZATION_ID = 1101;
 
@@ -560,7 +560,7 @@ The resulting serialization code includes read and write methods.
 
 <code>Generated Code</code>
 ```java
-public class LoginUserDataSerializer extends ObjectSerializer&lt;ILoginUser> {
+public class LoginUserDataSerializer extends ObjectSerializer<ILoginUser> {
 
    @Override
    public ILoginUser readValue(IDataReader reader) throws IOException {
@@ -657,7 +657,7 @@ public interface IDataView<R> {
    int size();
    boolean isEmpty();
    boolean contains(R row);
-   List&lt;R> getAll();
+   List<R> getAll();
 }
 ```
 
