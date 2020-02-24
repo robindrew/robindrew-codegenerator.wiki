@@ -843,7 +843,7 @@ public class CopyUserTable implements IUserTable {
    private final boolean copyOnWrite;
    private final IUserTable delegate;
 
-   public CopyUserTable() {
+   public CopyUserTable(IUserTable delegate, boolean copyOnRead, boolean copyOnWrite) {
       if (delegate == null) {
          throw new NullPointerException("delegate");
       }
