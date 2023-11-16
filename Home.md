@@ -245,7 +245,7 @@ that are not already part of the bean. Add the extends element to extend a class
 <Interface name="INamedPerson">
    <Method name="getName" returnType="String" />
 </Interface></pre>
-
+```
 
 <h3 id="enums" class="page-header link-offset">Enums</h3>
 
